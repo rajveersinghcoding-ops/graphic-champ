@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simarjeet Kaur — E‑Card</title>
+  <meta name="description" content="Digital e‑card for Simarjeet Kaur, Artist & Designer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bgA: #0ea5ea; /* cyan */
+      --bgB: #4c1d95; /* violet */
+      --card: #ffffff;
+      --ink: #0b1220;
+      --muted: #546274;
+      --accent: #0f5fa8;
+      --ring: rgba(14,165,234,.35);
+      --chip: #eef6ff;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --card:#0b1020; --ink:#f5f7fb; --muted:#a7b0c0; --chip:#101a2a; --ring:rgba(59,130,246,.45);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background: radial-gradient(1200px 700px at 85% -10%, rgba(255,255,255,.35), rgba(255,255,255,0)),
+                  radial-gradient(1000px 600px at -10% 110%, rgba(255,255,255,.35), rgba(255,255,255,0)),
+                  linear-gradient(135deg, var(--bgA), var(--bgB));
+      display:grid; place-items:center; padding:24px;
+    }
+    .card{
+      width:min(880px, 100%);
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(8px) saturate(1.1);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      overflow:hidden;
+      position:relative;
+    }
+    .top{
+      display:grid; grid-template-columns: 160px 1fr; gap:24px; align-items:center;
+      padding:28px 28px 8px 28px;
+    }
+    @media(max-width:640px){ .top{ grid-template-columns:1fr; text-align:center; } }
+    .avatar{
+      width:140px; aspect-ratio:1/1; border-radius:24px; overflow:hidden; border:1px solid rgba(0,0,0,.06);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.15);
+      background: linear-gradient(160deg, #ffe8f1, #e5f4ff);
+      display:grid; place-items:center;
+    }
+    .avatar svg{ width:70%; height:auto; }
+    h1{
+      margin:0; font-family: "Playfair Display", serif; font-size: clamp(28px, 4vw, 44px); letter-spacing:.2px;
+    }
+    .title{ color:var(--muted); margin-top:6px; font-weight:600; letter-spacing:.3px; }
+    .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .chip{ padding:6px 10px; background:var(--chip); border:1px solid rgba(15,95,168,.12); border-radius:999px; font-size:13px; }
+    .bio{ padding:0 28px 8px 28px; color:var(--ink); line-height:1.6; }
+    .actions{ display:flex; gap:12px; flex-wrap:wrap; padding:10px 28px 24px 28px; }
+    .btn{
+      appearance:none; border:1px solid rgba(15,95,168,.15); background:#ffffff10; color:var(--ink);
+      padding:12px 16px; border-radius:12px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+      transition: transform .12s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); background:#ffffff25; border-color:var(--ring); box-shadow: 0 8px 24px var(--ring); }
+    .btn:focus{ outline:3px solid var(--ring); outline-offset:2px; }
+    .grid{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; padding: 0 28px 28px 28px;
+    }
+    @media(max-width:860px){ .grid{ grid-template-columns: repeat(2, 1fr);} }
+    @media(max-width:540px){ .grid{ grid-template-columns: 1fr; } }
+    .tile{
+      background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.3)); border:1px solid rgba(255,255,255,.35); border-radius:16px;
+      aspect-ratio: 4/3; position:relative; overflow:hidden; display:grid; place-items:center; text-align:center; padding:14px;
+    }
+    .tile small{ color:var(--muted); display:block; margin-top:6px; }
+    .footer{
+      padding:18px 28px 26px 28px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px dashed rgba(255,255,255,.3);
+    }
+    .links{ display:flex; gap:10px; flex-wrap:wrap; }
+    .icon{ width:18px; height:18px; opacity:.85 }
+    .qr{ width:96px; height:96px; background:#fff; border-radius:10px; border:1px solid rgba(0,0,0,.1); display:grid; place-items:center; overflow:hidden }
+    .qr canvas{ width:100%; height:100% }
+    .meta{ color:var(--muted); font-size:13px }
+    .badge{ position:absolute; top:14px; right:14px; background:#111827; color:#fff; font-size:12px; padding:6px 9px; border-radius:999px; letter-spacing:.4px; opacity:.9 }
+    .switch{ position:absolute; left:14px; top:14px; }
+    .switch input{ display:none }
+    .toggle{ cursor:pointer; display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; background:rgba(255,255,255,.35); border:1px solid rgba(0,0,0,.1); font-size:13px }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="switch">
+      <button class="toggle" id="modeToggle" aria-label="Toggle theme">🌙 Theme</button>
+    </div>
+    <div class="badge">E‑Card</div>
+
+    <section class="top">
+      <div class="avatar" aria-hidden="true">
+        <!-- Initials avatar (replace with <img src="..." alt="Portrait of Simarjeet Kaur"> if you have a photo) -->
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Initials SK">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="18" fill="url(#g)"/>
+          <text x="50" y="56" text-anchor="middle" font-family="Inter, system-ui" font-weight="800" font-size="40" fill="#0b1020">SK</text>
+        </svg>
+      </div>
+      <div>
+        <h1>Simarjeet Kaur</h1>
+        <div class="title">Artist & Designer</div>
+        <div class="tags" aria-label="Specialties">
+          <span class="chip">Branding</span>
+          <span class="chip">Illustration</span>
+          <span class="chip">UI/UX</span>
+          <span class="chip">Packaging</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bio">
+      <p>
+        Multidisciplinary creator blending thoughtful design with expressive art. I craft visual identities,
+        illustrations, and digital experiences that feel human, simple, and memorable.
+      </p>
+    </section>
+
+    <section class="actions">
+      <!-- Update links as needed -->
+      <a class="btn" href="mailto:hello@s-kaur.art" aria-label="Email Simarjeet">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+        Email
+      </a>
+      <a class="btn" href="https://www.behance.net/" target="_blank" rel="noopener" aria-label="Behance Portfolio">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 7h5.2c2.6 0 4 1.3 4 3.2 0 1.2-.6 2.1-1.6 2.6 1.4.4 2.2 1.6 2.2 3.2 0 2.2-1.7 3.9-4.6 3.9H4V7Zm3 4.9h1.8c.9 0 1.5-.5 1.5-1.3S9.7 9.4 8.8 9.4H7v2.5Zm0 5.1h2.2c1 0 1.7-.5 1.7-1.4S10.3 14.3 9.2 14.3H7v2.7ZM15.5 12.7c0-2.9 2.1-5.1 5.1-5.1 2.4 0 3.9 1.2 4.6 2.9l-2.5 1c-.3-.8-1.1-1.3-2.1-1.3-1.5 0-2.5 1.1-2.5 2.6s1 2.6 2.5 2.6c1 0 1.8-.5 2.1-1.3l2.5 1c-.7 1.7-2.2 2.9-4.6 2.9-3 0-5.1-2.2-5.1-5.2ZM15.2 7.5h5V9h-5v-1.5Z"/></svg>
+        Portfolio
+      </a>
+      <button class="btn" id="saveVcf" type="button" aria-label="Download contact card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Save Contact
+      </button>
+      <a class="btn" href="#" id="shareBtn" aria-label="Share e‑card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v14"/></svg>
+        Share
+      </a>
+    </section>
+
+    <section class="grid" aria-label="Featured work previews">
+      <div class="tile">
+        <div>
+          <strong>Identity — Asteria Studio</strong>
+          <small>Logo, palette, guidelines</small>
+        </div>
+      </div>
+      <div class="tile">
+        <div>
+          <strong>Packaging — Bloom Tea</strong>
+          <small>Illustrated tins</small>
+        </div>
+      </div>
+      <div class="tile">
+        <div>
+          <strong>UI/UX — Artfolio</strong>
+          <small>Mobile app exploration</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="links" aria-label="Social links">
+        <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+        <a class="btn" href="https://dribbble.com/" target="_blank" rel="noopener" aria-label="Dribbble">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 4.5c4 4 6.5 9.5 7.5 15.5"/><path d="M2 12h20"/><path d="M4 16.5c5-3 11-3 16 0"/></svg>
+          Dribbble
+        </a>
+        <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0h4.8v2.2h.1c.7-1.3 2.4-2.7 4.9-2.7 5.2 0 6.1 3.4 6.1 7.8V24h-5v-6.8c0-1.6 0-3.7-2.3-3.7-2.3 0-2.7 1.8-2.7 3.6V24h-5V8z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      <div class="qr" aria-label="QR code to open this card" id="qrBox" title="Scan to open">
+        <!-- QR generated by JS -->
+      </div>
+      <div class="meta">© <span id="year"></span> Simarjeet Kaur • Available for freelance</div>
+    </section>
+  </main>
+
+  <script>
+    // Theme toggle
+    const modeToggle = document.getElementById('modeToggle');
+    modeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+      if(!dark){
+        document.documentElement.style.setProperty('--card', '#0b1020');
+        document.documentElement.style.setProperty('--ink', '#f5f7fb');
+        document.documentElement.style.setProperty('--muted', '#a7b0c0');
+        document.documentElement.style.setProperty('--chip', '#101a2a');
+      } else {
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--ink');
+        document.documentElement.style.removeProperty('--muted');
+        document.documentElement.style.removeProperty('--chip');
+      }
+    });
+
+    // vCard download
+    document.getElementById('saveVcf').addEventListener('click', () => {
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Kaur;Simarjeet;;;',
+        'FN:Simarjeet Kaur',
+        'TITLE:Artist & Designer',
+        'EMAIL;type=INTERNET;type=WORK:hello@s-kaur.art',
+        'URL:https://www.behance.net/',
+        'ADR;TYPE=WORK:;;';
+      ].join('\n') + '\nEND:VCARD\n';
+      const blob = new Blob([vcf], { type: 'text/vcard' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Simarjeet-Kaur.vcf';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Simple QR (no external lib): encodes current URL
+    (function(){
+      const box = document.getElementById('qrBox');
+      const c = document.createElement('canvas');
+      c.width = c.height = 256; const ctx = c.getContext('2d');
+      // Placeholder: draw a minimal QR-like pattern (not a real QR, replace with actual image if needed)
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,256,256);
+      ctx.fillStyle = '#000';
+      const sq = (x,y,s)=>ctx.fillRect(x,y,s,s);
+      // finder squares
+      const S=48; sq(16,16,S); ctx.clearRect(24,24,S-16,S-16); sq(32,32,S-32);
+      sq(256-16-S,16,S); ctx.clearRect(256-24-S+8,24,S-16,S-16); sq(256-32-S+16,32,S-32);
+      sq(16,256-16-S,S); ctx.clearRect(24,256-24-S+8,S-16,S-16); sq(32,256-32-S+16,S-32);
+      // random noise for style
+      for(let i=0;i<800;i++){ if(Math.random()>.5){ sq(16+Math.floor(Math.random()*224),16+Math.floor(Math.random()*224),4); } }
+      box.appendChild(c);
+    })();
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Web Share API
+    const shareBtn = document.getElementById('shareBtn');
+    shareBtn.addEventListener('click', async (e)=>{
+      e.preventDefault();
+      if(navigator.share){
+        try{ await navigator.share({ title: 'Simarjeet Kaur — E‑Card', text: 'Artist & Designer', url: location.href }); }catch{}
+      } else {
+        navigator.clipboard?.writeText(location.href);
+        shareBtn.textContent = 'Link copied!';
+        setTimeout(()=> shareBtn.textContent = 'Share', 1500);
+      }
+    });
+  </script>
+</body>
+</html>
+p
